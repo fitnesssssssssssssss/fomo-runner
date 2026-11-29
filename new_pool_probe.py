@@ -15,6 +15,7 @@ Writes:
 import json
 import os
 import time
+import urllib.error
 import urllib.request
 
 STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'state')
@@ -34,12 +35,23 @@ def fetch():
     for page in range(1, PAGES + 1):
         req = urllib.request.Request(f"{URL}?page={page}",
                                      headers={"accept": "application/json", "user-agent": UA})
-        try:
-            with urllib.request.urlopen(req, timeout=25) as r:
-                payload = json.load(r)
-        except Exception as e:
-            log(f"page {page} failed: {e}")
-            break
+        payload = None
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(req, timeout=25) as r:
+                    payload = json.load(r)
+                break
+            except urllib.error.HTTPError as e:
+                if e.code == 429 and attempt < 2:
+                    time.sleep(25)
+                    continue
+                log(f"page {page} failed: {e}")
+                break
+            except Exception as e:
+                log(f"page {page} failed: {e}")
+                break
+        if payload is None:
+            continue
         merged["data"].extend(payload.get("data") or [])
         time.sleep(2.0)
     return merged
@@ -90,6 +102,9 @@ def main():
         log("nothing above the reserve floor this cycle")
         return
 
+    if not rows:
+        log("no pools cleared the floor; keeping the previous snapshot")
+        return
     latest = {r['token'] or r['pool']: r for r in rows}
     with open(os.path.join(STATE, 'new_pools_latest.json'), 'w') as f:
         json.dump({'at': now, 'pools': latest}, f, indent=1, sort_keys=True)
