@@ -1,22 +1,23 @@
 #!/usr/bin/env python3
-"""Candle probe: real OHLCV from GeckoTerminal (keyless, free) for every token we hold or signal.
+"""Candle probe: real OHLCV (GeckoTerminal, keyless) for every token we hold, signal or are watching.
 
-This replaces the trade-print price proxy that biased every earlier analysis: forward returns
-are computed from actual candles, at 5m/1h/6h/24h horizons, and the record carries pool reserve
-and 24h volume so depth and outcome can be joined later.
+Candidates = held positions + majority-log tokens + the new-pool cohort inside its 48h window.
+Selection rotates by least-recently-sampled, so coverage spreads across the whole pool instead of
+re-hitting the same few tokens. Records 5m/1h/6h/24h returns plus reserve and volume.
 """
 import json
 import os
+import sys
 import time
 import urllib.error
 import urllib.request
 
 STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'state')
-MAX_TOKENS = 6           # 2 calls each; free tier 429s hard, so stay well under 30/min
+MAX_TOKENS = 4
 MAX_LOG_LINES = 40000
+COHORT_WINDOW_H = 48
 GT = 'https://api.geckoterminal.com/api/v2'
-NET_BY_CHAIN = {'solana': 'solana'}   # geckoterminal network slugs; unknown chains are skipped
-
+NET_BY_CHAIN = {'solana': 'solana'}
 HORIZONS = [('r5m', 300), ('r1h', 3600), ('r6h', 21600), ('r24h', 86400)]
 
 
@@ -57,8 +58,7 @@ def top_pool(net, addr):
             res = 0.0
         if best is None or res > best['reserve']:
             best = {'pool': a.get('address'), 'reserve': res,
-                    'vol24h': float((a.get('volume_usd') or {}).get('h24') or 0),
-                    'name': a.get('name')}
+                    'vol24h': float((a.get('volume_usd') or {}).get('h24') or 0)}
     return best
 
 
@@ -68,7 +68,6 @@ def candles(net, pool, limit=100):
 
 
 def summarise(lst, now):
-    """lst is newest-first: [ts, o, h, l, c, v]."""
     if not lst:
         return {}
     close_now = float(lst[0][4])
@@ -86,22 +85,57 @@ def summarise(lst, now):
     return out
 
 
-def main():
+def _candidates():
+    """Held positions, majority-log tokens, and the new-pool cohort still inside its window."""
+    cands = {}
     p = os.path.join(STATE, 'token_depth.json')
-    if not os.path.exists(p):
-        print('candles: no depth file yet')
+    if os.path.exists(p):
+        try:
+            for addr, rec in json.load(open(p)).items():
+                cands[addr] = {'chain': rec.get('chain'), 'symbol': rec.get('symbol'),
+                               'source': rec.get('source'), 'pid': rec.get('pid')}
+        except Exception:
+            pass
+    np = os.path.join(STATE, 'new_pools_latest.json')
+    if os.path.exists(np):
+        try:
+            d = json.load(open(np))
+            for key, r in (d.get('pools') or {}).items():
+                addr = r.get('token') or key
+                if addr and (r.get('ageH') or 0) <= COHORT_WINDOW_H:
+                    cands.setdefault(addr, {'chain': 'solana', 'symbol': r.get('symbol'),
+                                            'source': 'cohort', 'pid': None,
+                                            'pool': r.get('pool'),
+                                            'reserve': r.get('reserveUsd')})
+        except Exception:
+            pass
+    return cands
+
+
+def main():
+    cands = _candidates()
+    if not cands:
+        print('candles: nothing to probe')
         return 0
-    depth = json.load(open(p))
     now = int(time.time())
+    cursor_path = os.path.join(STATE, 'candle_cursor.json')
+    try:
+        cursor = json.load(open(cursor_path)) if os.path.exists(cursor_path) else {}
+    except Exception:
+        cursor = {}
+    order = sorted(cands.items(), key=lambda kv: cursor.get(kv[0], 0))
     logp = os.path.join(STATE, 'candles_log.jsonl')
-    rows, ok, skipped = 0, 0, 0
-    for addr, rec in list(depth.items())[:MAX_TOKENS]:
-        net = NET_BY_CHAIN.get(rec.get('chain'))
+    ok, skipped = 0, 0
+    for addr, rec in order[:MAX_TOKENS]:
+        net = NET_BY_CHAIN.get(rec.get('chain') or 'solana')
         if not net:
             skipped += 1
             continue
         try:
-            tp = top_pool(net, addr)
+            if rec.get('pool'):          # cohort entries carry the pool: skip the token lookup
+                tp = {'pool': rec['pool'], 'reserve': float(rec.get('reserve') or 0), 'vol24h': 0.0}
+            else:
+                tp = top_pool(net, addr)
             if not tp or not tp.get('pool'):
                 skipped += 1
                 continue
@@ -112,17 +146,22 @@ def main():
                 continue
             row = {'at': now, 'addr': addr, 'net': net, 'pool': tp['pool'],
                    'reserveUsd': round(tp['reserve'], 1), 'vol24h': round(tp['vol24h'], 1),
-                   'symbol': rec.get('symbol'), 'source': rec.get('source'), 'pid': rec.get('pid'), **s}
+                   'symbol': rec.get('symbol'), 'source': rec.get('source'),
+                   'pid': rec.get('pid'), **s}
             with open(logp, 'a') as f:
                 f.write(json.dumps(row) + '\n')
-            rows += 1
+            cursor[addr] = now
             ok += 1
         except Exception as e:
             print(f"candles: {addr[:8]} failed: {str(e)[:80]}", flush=True)
             skipped += 1
-        time.sleep(2.5)
+        time.sleep(4.0)
+    try:
+        json.dump(cursor, open(cursor_path, 'w'))
+    except Exception:
+        pass
     _rotate(logp)
-    print(f"candles: {ok} tokens captured, {skipped} skipped")
+    print(f"candles: {ok} captured, {skipped} skipped, {len(cands)} candidates")
     return 0
 
 
@@ -135,6 +174,5 @@ def _run_chain():
 
 
 if __name__ == '__main__':
-    rc = main()
-    _run_chain()
-    raise SystemExit(rc)
+    _run_chain()      # capture births first so this cycle's cohort is included
+    sys.exit(main())
