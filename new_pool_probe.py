@@ -19,7 +19,8 @@ import urllib.request
 
 STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'state')
 MAX_LINES = 20000
-URL = "https://api.geckoterminal.com/api/v2/networks/solana/new_pools?page=1"
+URL = "https://api.geckoterminal.com/api/v2/networks/solana/new_pools"
+PAGES = 3
 UA = "Mozilla/5.0 (compatible; fomo-runner/1.0)"
 
 
@@ -28,9 +29,20 @@ def log(msg):
 
 
 def fetch():
-    req = urllib.request.Request(URL, headers={"accept": "application/json", "user-agent": UA})
-    with urllib.request.urlopen(req, timeout=25) as r:
-        return json.load(r)
+    """Three pages of the new-pool feed: one page misses most pools that clear the reserve floor."""
+    merged = {"data": []}
+    for page in range(1, PAGES + 1):
+        req = urllib.request.Request(f"{URL}?page={page}",
+                                     headers={"accept": "application/json", "user-agent": UA})
+        try:
+            with urllib.request.urlopen(req, timeout=25) as r:
+                payload = json.load(r)
+        except Exception as e:
+            log(f"page {page} failed: {e}")
+            break
+        merged["data"].extend(payload.get("data") or [])
+        time.sleep(2.0)
+    return merged
 
 
 def num(v, default=0.0):
