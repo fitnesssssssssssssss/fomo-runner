@@ -1,41 +1,41 @@
 {
- "at": 1796427086.126894,
+ "at": 1796445826.5566635,
  "pools": {
-  "3yzJkvC4FVJgg25jKBSnVUihw9XHPgjhaPKtFwgh3AAh": {
+  "BAF8dRtFUCBRMKSoqU4ipjDCzDpK5tubB85XPm9hUL8A": {
    "ageH": 0.04,
-   "buys24h": 15,
-   "createdAt": "2026-12-04T23:29:04Z",
-   "pool": "3yzJkvC4FVJgg25jKBSnVUihw9XHPgjhaPKtFwgh3AAh",
-   "priceUsd": "0.00012389616747680158089818456219500178909560128634150170634624392",
-   "reserveUsd": 93222.0,
+   "buys24h": 2,
+   "createdAt": "2026-12-05T04:41:19Z",
+   "pool": "BAF8dRtFUCBRMKSoqU4ipjDCzDpK5tubB85XPm9hUL8A",
+   "priceUsd": "0.00000438623402932804320223184990370230011010543063538132065683912236",
+   "reserveUsd": 7537.0,
    "sells24h": 0,
    "symbol": "",
    "token": "",
-   "vol24h": 252.0
+   "vol24h": 0.0
   },
-  "BQo17rycP36cNoq6T45CceQVgfeFL66ZB1fKDanwNYBy": {
-   "ageH": 0.05,
-   "buys24h": 298,
-   "createdAt": "2026-12-04T23:28:17Z",
-   "pool": "BQo17rycP36cNoq6T45CceQVgfeFL66ZB1fKDanwNYBy",
-   "priceUsd": "0.0000123493757295924615877740634821462270898719562667440984503381715",
-   "reserveUsd": 5970.0,
-   "sells24h": 196,
+  "FTGbfvtXatoW87QDVdjkeeoMrXMi3vcExgzsDCsGsvTZ": {
+   "ageH": 0.03,
+   "buys24h": 34,
+   "createdAt": "2026-12-05T04:41:55Z",
+   "pool": "FTGbfvtXatoW87QDVdjkeeoMrXMi3vcExgzsDCsGsvTZ",
+   "priceUsd": "0.00000512857661811309965488734893513738802830840711910638092852675395",
+   "reserveUsd": 9476.0,
+   "sells24h": 9,
    "symbol": "",
    "token": "",
-   "vol24h": 20447.0
+   "vol24h": 901.0
   },
-  "GXz9c3LK6zTvbu6rKE9nFxMnUMdcdjQGMewCVLjtR2am": {
-   "ageH": 0.04,
-   "buys24h": 6,
-   "createdAt": "2026-12-04T23:28:57Z",
-   "pool": "GXz9c3LK6zTvbu6rKE9nFxMnUMdcdjQGMewCVLjtR2am",
-   "priceUsd": "0.0000169290382413348676734509222284753630928043193499025505988507012",
-   "reserveUsd": 16379.0,
-   "sells24h": 0,
+  "H1fyf1MtNKKjULVLUjg27SuvaT96RAbPMnGM779bdsYg": {
+   "ageH": 0.07,
+   "buys24h": 39,
+   "createdAt": "2026-12-05T04:39:19Z",
+   "pool": "H1fyf1MtNKKjULVLUjg27SuvaT96RAbPMnGM779bdsYg",
+   "priceUsd": "0.000539058913191792630139523271144490877292531161976899574616000008",
+   "reserveUsd": 538046.0,
+   "sells24h": 11,
    "symbol": "",
    "token": "",
-   "vol24h": 493.0
+   "vol24h": 403.0
   }
  }
 }
