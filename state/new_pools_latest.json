@@ -1,101 +1,65 @@
 {
- "at": 1796607009.275211,
+ "at": 1796639461.937059,
  "pools": {
-  "2e3u1RMU2ii17Np2a9yfVNEm9Y1qd9p2H9wCqnxnQWUn": {
+  "5QbWH4wToByMxDi9pAoT3tYUjDFj9r59u6PNiGiLSXMt": {
    "ageH": 0.05,
-   "buys24h": 275,
-   "createdAt": "2026-12-07T01:27:17Z",
-   "pool": "2e3u1RMU2ii17Np2a9yfVNEm9Y1qd9p2H9wCqnxnQWUn",
-   "priceUsd": "0.000015973513456261248342577347676771350562850759237293374537247383",
-   "reserveUsd": 31127.0,
-   "sells24h": 133,
+   "buys24h": 314,
+   "createdAt": "2026-12-07T10:28:01Z",
+   "pool": "5QbWH4wToByMxDi9pAoT3tYUjDFj9r59u6PNiGiLSXMt",
+   "priceUsd": "0.000015380797772720182868489607174375199284386020082125369065332121",
+   "reserveUsd": 26345.0,
+   "sells24h": 42,
    "symbol": "",
    "token": "",
-   "vol24h": 36345.0
+   "vol24h": 7336.0
   },
-  "359JnJSwZXPUX7yEbS4p9N1zs6EBRRdpRs9wuHxj3qAR": {
-   "ageH": 0.05,
-   "buys24h": 32,
-   "createdAt": "2026-12-07T01:27:16Z",
-   "pool": "359JnJSwZXPUX7yEbS4p9N1zs6EBRRdpRs9wuHxj3qAR",
-   "priceUsd": "0.00002028565392706627474036972970147460322979629240376243601",
-   "reserveUsd": 5077.0,
-   "sells24h": 5,
+  "8zXakkTp9d4VfrgeKM8UJW4Zc1dHfjDbEf8pVdJdx91k": {
+   "ageH": 0.02,
+   "buys24h": 14,
+   "createdAt": "2026-12-07T10:30:04Z",
+   "pool": "8zXakkTp9d4VfrgeKM8UJW4Zc1dHfjDbEf8pVdJdx91k",
+   "priceUsd": "0.0000249997061398691111234478807841903896650984862793778395609090928",
+   "reserveUsd": 23924.0,
+   "sells24h": 9,
    "symbol": "",
    "token": "",
-   "vol24h": 5491.0
+   "vol24h": 712.0
   },
-  "8Pb7rfaEdoeCdmQMNpSckbQNcQAPtiaidFPjqFwAgAc9": {
-   "ageH": 0.05,
-   "buys24h": 41,
-   "createdAt": "2026-12-07T01:27:04Z",
-   "pool": "8Pb7rfaEdoeCdmQMNpSckbQNcQAPtiaidFPjqFwAgAc9",
-   "priceUsd": "0.0000056241601563715976310057357390529099824381864382945018162975134",
-   "reserveUsd": 10167.0,
-   "sells24h": 18,
+  "B6uiaGC9MZKwLid3QPkMyEuhCuKckZsF7R5hTt7sKAgH": {
+   "ageH": 0.02,
+   "buys24h": 129,
+   "createdAt": "2026-12-07T10:29:50Z",
+   "pool": "B6uiaGC9MZKwLid3QPkMyEuhCuKckZsF7R5hTt7sKAgH",
+   "priceUsd": "0.000007108868167901662561687668279807280843064243095292120503175256",
+   "reserveUsd": 12192.0,
+   "sells24h": 24,
    "symbol": "",
    "token": "",
-   "vol24h": 934.0
+   "vol24h": 3885.0
   },
-  "96CmgB9hYbVBPeB8J4FWmHYfDq8sNnZ1ziqse8NywHeo": {
-   "ageH": 0.04,
-   "buys24h": 44,
-   "createdAt": "2026-12-07T01:27:43Z",
-   "pool": "96CmgB9hYbVBPeB8J4FWmHYfDq8sNnZ1ziqse8NywHeo",
-   "priceUsd": "0.0000114370307146014971247146557818252338428145002146178064879625456",
-   "reserveUsd": 19582.0,
-   "sells24h": 46,
+  "L3cayyQuES2QVAEiChnc655rUAJPGoVnU1V3brAAYyp": {
+   "ageH": 0.01,
+   "buys24h": 29,
+   "createdAt": "2026-12-07T10:30:19Z",
+   "pool": "L3cayyQuES2QVAEiChnc655rUAJPGoVnU1V3brAAYyp",
+   "priceUsd": "0.0000108176940647348175108359310326678890768320370073543192246968208",
+   "reserveUsd": 20792.0,
+   "sells24h": 9,
    "symbol": "",
    "token": "",
-   "vol24h": 6394.0
+   "vol24h": 334.0
   },
-  "B6WT5AWht6mYGQK3RpRjoZVu7z2QFPBArk5PEUustoMR": {
-   "ageH": 0.03,
-   "buys24h": 88,
-   "createdAt": "2026-12-07T01:28:39Z",
-   "pool": "B6WT5AWht6mYGQK3RpRjoZVu7z2QFPBArk5PEUustoMR",
-   "priceUsd": "0.0000501430745101205006368195477960564883474541978116923026372001179",
-   "reserveUsd": 7540.0,
-   "sells24h": 68,
-   "symbol": "",
-   "token": "",
-   "vol24h": 1187.0
-  },
-  "D19nvv5zz3v4vv27Ejmv8rkoKyNGy7Vtrps3738qw7mx": {
-   "ageH": 0.04,
-   "buys24h": 8,
-   "createdAt": "2026-12-07T01:27:29Z",
-   "pool": "D19nvv5zz3v4vv27Ejmv8rkoKyNGy7Vtrps3738qw7mx",
-   "priceUsd": "0.00141193742910580361612488363447492959166775216",
-   "reserveUsd": 14134034.0,
+  "u47watrGzrUxq5TH13ksDG4YCYCjTF2SemAHLMASRMw": {
+   "ageH": 0.01,
+   "buys24h": 17,
+   "createdAt": "2026-12-07T10:30:17Z",
+   "pool": "u47watrGzrUxq5TH13ksDG4YCYCjTF2SemAHLMASRMw",
+   "priceUsd": "0.00000514935093415887806102834213276857460203084658912374291983380104",
+   "reserveUsd": 10148.0,
    "sells24h": 4,
    "symbol": "",
    "token": "",
-   "vol24h": 981039.0
-  },
-  "DMh2cJLsC9YjDEhVDwePrEaVjppArg96LkvqQ4Ng9Lgs": {
-   "ageH": 0.03,
-   "buys24h": 144,
-   "createdAt": "2026-12-07T01:28:33Z",
-   "pool": "DMh2cJLsC9YjDEhVDwePrEaVjppArg96LkvqQ4Ng9Lgs",
-   "priceUsd": "0.00165235440608172559530712973362340305756314700784911899087424722",
-   "reserveUsd": 24120.0,
-   "sells24h": 19,
-   "symbol": "",
-   "token": "",
-   "vol24h": 13968.0
-  },
-  "myeAHvUmBFEquQKwGLRs4nuFdr5k3VbmQu1P8VYuCTG": {
-   "ageH": 0.04,
-   "buys24h": 91,
-   "createdAt": "2026-12-07T01:27:39Z",
-   "pool": "myeAHvUmBFEquQKwGLRs4nuFdr5k3VbmQu1P8VYuCTG",
-   "priceUsd": "0.0000107060531812866625571091318212192716208585464340144865767734304",
-   "reserveUsd": 20732.0,
-   "sells24h": 12,
-   "symbol": "",
-   "token": "",
-   "vol24h": 1197.0
+   "vol24h": 10.0
   }
  }
 }
