@@ -1,34 +1,54 @@
 {
+ "0xD5f1afEA47b1A9eab414D2ee740cF1d6d039E725": {
+  "at": 1797071890,
+  "chain": "robinhood",
+  "clan": "Nobi Ventures",
+  "createdAt": 1787831323000,
+  "dexId": "uniswap",
+  "holders": 2,
+  "hoursSinceOpen": 0.0,
+  "impactBps100": 15.9,
+  "liqUsd": 125591.15,
+  "networkId": 4663,
+  "openedAt": "2026-12-12T10:38:08.457050+00:00",
+  "pairs": 1,
+  "pid": "Nobi Ventures|0xd5f1afea47b1a9eab414d2ee740cf1d6d039e725|2026-12-12T10:38:08.457050+00:00",
+  "priceUsd": "0.003633",
+  "sizeUsd": 100.0,
+  "source": "position",
+  "symbol": "MICRODUCK",
+  "vol24h": 24979.23
+ },
  "4MMQY9bwkxxTtsK3W227Q5ABT6yFY8Pmn9Ze7wmAXKY8": {
-  "at": 1797020056,
+  "at": 1797071890,
   "chain": "solana",
   "createdAt": 1789156938000,
   "dexId": "raydium",
   "holders": 8,
-  "impactBps100": 19.2,
-  "liqUsd": 103898.71,
+  "impactBps100": 17.8,
+  "liqUsd": 112647.64,
   "majorityShare": 0.533,
   "memberCount": 15,
   "pairs": 1,
-  "priceUsd": "0.001089",
+  "priceUsd": "0.001272",
   "source": "majority",
   "symbol": "ALLINU",
-  "vol24h": 7086.2
+  "vol24h": 15585.29
  },
  "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS": {
-  "at": 1797020056,
+  "at": 1797071890,
   "chain": "solana",
   "createdAt": 1760844415000,
   "dexId": "orca",
   "holders": 8,
   "impactBps100": 0.7,
-  "liqUsd": 2705263.09,
+  "liqUsd": 2853679.29,
   "majorityShare": 0.533,
   "memberCount": 15,
   "pairs": 1,
-  "priceUsd": "698.20",
+  "priceUsd": "744.91",
   "source": "majority",
   "symbol": "ZEC",
-  "vol24h": 5151124.86
+  "vol24h": 4086056.68
  }
 }
