@@ -1,17 +1,17 @@
 {
- "at": 1797451197.3720045,
+ "at": 1797470686.5950208,
  "pools": {
-  "FCYZswQCA4kLsnemeDuzh4CdMJgLCKnECCnbJEGxeqo4": {
-   "ageH": 0.02,
-   "buys24h": 6,
-   "createdAt": "2026-12-16T19:58:57Z",
-   "pool": "FCYZswQCA4kLsnemeDuzh4CdMJgLCKnECCnbJEGxeqo4",
-   "priceUsd": "0.0000203933344528719257953128718530703783972479663374174456839270098",
-   "reserveUsd": 20304.0,
-   "sells24h": 3,
+  "Fa8VxafozHom1SoyFeXSQrm9Wyotyj7onvrHYduHfijy": {
+   "ageH": 0.01,
+   "buys24h": 120,
+   "createdAt": "2026-12-17T01:24:05Z",
+   "pool": "Fa8VxafozHom1SoyFeXSQrm9Wyotyj7onvrHYduHfijy",
+   "priceUsd": "0.0000405012842972630913828226270703331368396027308079067720362876364",
+   "reserveUsd": 13330.0,
+   "sells24h": 157,
    "symbol": "",
    "token": "",
-   "vol24h": 0.0
+   "vol24h": 17148.0
   }
  }
 }
