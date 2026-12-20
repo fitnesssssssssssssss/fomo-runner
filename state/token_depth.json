@@ -1,34 +1,50 @@
 {
  "4MMQY9bwkxxTtsK3W227Q5ABT6yFY8Pmn9Ze7wmAXKY8": {
-  "at": 1797727966,
+  "at": 1797746111,
   "chain": "solana",
   "createdAt": 1789156938000,
   "dexId": "raydium",
   "holders": 8,
-  "impactBps100": 15.9,
-  "liqUsd": 125550.28,
+  "impactBps100": 16.0,
+  "liqUsd": 124694.97,
   "majorityShare": 0.533,
   "memberCount": 15,
   "pairs": 1,
-  "priceUsd": "0.001529",
+  "priceUsd": "0.001509",
   "source": "majority",
   "symbol": "ALLINU",
-  "vol24h": 20561.8
+  "vol24h": 21180.21
  },
  "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS": {
-  "at": 1797727966,
+  "at": 1797746111,
   "chain": "solana",
   "createdAt": 1760844415000,
   "dexId": "orca",
   "holders": 8,
   "impactBps100": 0.5,
-  "liqUsd": 4133131.8,
+  "liqUsd": 4064457.79,
   "majorityShare": 0.533,
   "memberCount": 15,
   "pairs": 1,
-  "priceUsd": "675.15",
+  "priceUsd": "663.75",
   "source": "majority",
   "symbol": "ZEC",
-  "vol24h": 1537706.78
+  "vol24h": 1004791.08
+ },
+ "AqiLGoAsmrXbaL5dS6NQWWyCua1c8nAYP4N1hj4p3Kch": {
+  "at": 1797746111,
+  "chain": "solana",
+  "createdAt": 1797543442000,
+  "dexId": "meteora",
+  "holders": 2,
+  "impactBps100": 48.2,
+  "liqUsd": 41520.95,
+  "majorityShare": 0.667,
+  "memberCount": 3,
+  "pairs": 1,
+  "priceUsd": "0.0002807",
+  "source": "majority",
+  "symbol": "MDX",
+  "vol24h": 218072.74
  }
 }
